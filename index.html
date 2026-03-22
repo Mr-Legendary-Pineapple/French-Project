@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacances de rêve — Paris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #243558;
+            --accent: #b8860b;
+            --accent-light: #d4af37;
+            --cream: #f7f4ee;
+            --white: #fff;
+            --text: #2c2c2c;
+            --blue-fr: #002395;
+        }
+
+        body {
+            font-family: 'Source Sans 3', Georgia, serif;
+            color: var(--text);
+            background: var(--cream);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: var(--navy);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--accent);
+        }
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .5rem 0;
+        }
+        .nav-brand .flag {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(90deg, #002395 33%, #fff 33%, #fff 66%, #ed2939 66%);
+            border: 2px solid var(--accent-light);
+        }
+        .nav-brand span {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--accent-light);
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: .02em;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: .25rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: .85rem;
+            padding: .5rem .65rem;
+            border-radius: 4px;
+            transition: background .2s;
+        }
+        .nav-links a:hover {
+            background: var(--navy-light);
+            color: var(--accent-light);
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: .5rem;
+        }
+        .nav-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--accent);
+            margin: 5px 0;
+            transition: .2s;
+        }
+
+        .hero {
+            position: relative;
+            height: 480px;
+            overflow: hidden;
+        }
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(26,39,68,.4) 0%, rgba(26,39,68,.78) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+        .hero-overlay h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--white);
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: .5rem;
+            text-shadow: 0 2px 12px rgba(0,0,0,.4);
+        }
+        .hero-overlay p {
+            color: var(--accent-light);
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: .04em;
+        }
+
+        section {
+            padding: 3.5rem 2rem;
+        }
+        .section-inner {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        section:nth-child(even) {
+            background: var(--white);
+        }
+        h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--navy);
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: .5rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--navy-light);
+            font-size: 1.2rem;
+            margin: 1.25rem 0 .5rem;
+        }
+        p {
+            margin-bottom: .75rem;
+            color: var(--text);
+        }
+        ul {
+            padding-left: 1.25rem;
+            margin-bottom: .75rem;
+        }
+        li {
+            margin-bottom: .3rem;
+            color: var(--text);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        .two-col img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.12);
+        }
+
+        .img-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        .img-row img {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(0,0,0,.12);
+        }
+
+        .example {
+            margin: 1.5rem 0;
+            padding: 1.25rem 1.5rem;
+            background: var(--cream);
+            border-left: 4px solid var(--accent);
+            font-style: italic;
+            color: var(--navy);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: .95rem;
+        }
+        th {
+            background: var(--navy);
+            color: var(--accent-light);
+            text-align: left;
+            padding: .6rem .75rem;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 500;
+        }
+        td {
+            padding: .5rem .75rem;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) td {
+            background: var(--cream);
+        }
+        .price-total {
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        footer {
+            background: var(--navy);
+            color: var(--cream);
+            text-align: center;
+            padding: 2rem;
+            border-top: 3px solid var(--accent);
+        }
+        footer p {
+            color: var(--cream);
+            font-size: .9rem;
+        }
+        footer .footer-brand {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--accent-light);
+            font-size: 1.1rem;
+            margin-bottom: .5rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--navy); padding: 1rem; border-bottom: 3px solid var(--accent); }
+            .nav-links.open { display: flex; }
+            .nav-toggle { display: block; }
+            .hero { height: 320px; }
+            .two-col { grid-template-columns: 1fr; }
+            .img-row { grid-template-columns: 1fr; }
+            h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-brand">
+        <div class="flag" role="img" aria-label="Drapeau français"></div>
+        <span>Vacances de rêve</span>
+    </div>
+    <button type="button" class="nav-toggle" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+        <li><a href="#destination">Destination</a></li>
+        <li><a href="#activites">Activités</a></li>
+        <li><a href="#hebergement">Hébergement</a></li>
+        <li><a href="#gastronomie">Gastronomie</a></li>
+        <li><a href="#budget">Budget</a></li>
+    </ul>
+</nav>
+
+<div class="hero">
+    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1600&q=80" alt="Vue de Paris et la Tour Eiffel" width="1600" height="900">
+    <div class="hero-overlay">
+        <h1>Paris, France</h1>
+        <p>Ma brochure de voyage — le voyage de mes rêves</p>
+    </div>
+</div>
+
+<section id="destination">
+    <div class="section-inner">
+        <h2>Où iriez-vous ?</h2>
+        <div class="two-col">
+            <div>
+                <p>Je visiterais <strong>Paris</strong>, la capitale de la France. C’est une ville magnifique, pleine d’histoire, d’art et de vie. J’irais au printemps, quand les jardins fleurissent et les terrasses s’animent.</p>
+                <p>Je passerais du temps sur les quais de la Seine, je monterais sur la Tour Eiffel pour voir toute la ville, et je flânerais dans le quartier du Marais. Paris, c’est le mélange parfait entre monuments célèbres et petits cafés tranquilles.</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=900&q=80" alt="Rues de Paris près de la Seine" width="900" height="600">
+        </div>
+        <p class="example">« Je visiterais Paris et je mangerais des croissants tous les matins. »</p>
+    </div>
+</section>
+
+<section id="activites">
+    <div class="section-inner">
+        <h2>Que feriez-vous là-bas ?</h2>
+        <p>Voici les <strong>activités pour les touristes</strong> que je choisirais pour mon séjour :</p>
+        <div class="two-col">
+            <ul>
+                <li>Visiter le musée du Louvre et admirer la Joconde</li>
+                <li>Promenade en bateau-mouche sur la Seine</li>
+                <li>Monter les marches de Montmartre et voir la basilique du Sacré-Cœur</li>
+                <li>Flâner sur les Champs-Élysées jusqu’à l’Arc de Triomphe</li>
+                <li>Découvrir Notre-Dame et l’île de la Cité</li>
+            </ul>
+            <ul>
+                <li>Passer une journée à Versailles (château et jardins)</li>
+                <li>Pique-niquer aux jardins du Luxembourg</li>
+                <li>Visiter le musée d’Orsay pour les impressionnistes</li>
+                <li>Assister à un spectacle au Moulin Rouge ou à un concert classique</li>
+                <li>Faire du shopping dans les boutiques du Marais</li>
+            </ul>
+        </div>
+        <div class="img-row">
+            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=800&q=80" alt="Vue panoramique de Paris" width="800" height="530">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=800&q=80" alt="Architecture et rues de Paris" width="800" height="530">
+        </div>
+    </div>
+</section>
+
+<section id="hebergement">
+    <div class="section-inner">
+        <h2>Où logeriez-vous ?</h2>
+        <div class="two-col">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900&q=80" alt="Chambre d’hôtel élégante" width="900" height="600">
+            <div>
+                <p>Je logerais dans un <strong>hôtel boutique 4 étoiles</strong> dans le 6<sup>e</sup> arrondissement, près du Saint-Germain-des-Prés. J’aimerais une chambre calme avec vue sur les toits parisiens.</p>
+                <p>L’hôtel offrirait le petit-déjeuner, le Wi-Fi et une réception ouverte 24 h/24. Ce quartier est idéal pour marcher jusqu’au jardin du Luxembourg et prendre le métro pour les autres sites.</p>
+                <h3>Pourquoi ce choix ?</h3>
+                <p>Être au centre permet de gagner du temps et de profiter de la ville le soir sans longs trajets.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="gastronomie">
+    <div class="section-inner">
+        <h2>Que mangeriez-vous ?</h2>
+        <div class="two-col">
+            <div>
+                <p>Je mangerais des <strong>croissants</strong> et du pain au chocolat chaque matin au café du coin. Pour le déjeuner, j’essaierais une quiche lorraine ou une salade de chèvre chaud dans une brasserie.</p>
+                <p>Le soir, je goûterais la cuisine française : bœuf bourguignon, coq au vin, ou une assiette de fromages avec une baguette. En dessert, une crème brûlée ou des macarons. Et bien sûr, un café serré après le repas !</p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=900&q=80" alt="Viennoiseries et café" width="900" height="600">
+        </div>
+        <div class="img-row">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Repas gastronomique à table" width="800" height="530">
+            <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=800&q=80" alt="Terrasse de café Paris" width="800" height="530">
+        </div>
+    </div>
+</section>
+
+<section id="budget">
+    <div class="section-inner">
+        <h2>Budget et prix (estimation pour une semaine)</h2>
+        <p>En euros (€), pour un voyage d’une semaine pour une personne. Les prix sont indicatifs et peuvent varier selon la saison.</p>
+        <table>
+            <thead>
+                <tr><th>Poste</th><th>Détail</th><th>Prix estimé</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Vol</td><td>Aller-retour international (économique)</td><td>650 €</td></tr>
+                <tr><td>Hôtel</td><td>7 nuits, chambre boutique 4 étoiles</td><td>1 050 €</td></tr>
+                <tr><td>Activités</td><td>Musées, bateau-mouche, Versailles, spectacle</td><td>280 €</td></tr>
+                <tr><td>Repas</td><td>Petit-déjeuner, déjeuner, dîner (moyenne)</td><td>420 €</td></tr>
+                <tr><td>Transport local</td><td>Navigo ou carnet de tickets + taxis occasionnels</td><td>55 €</td></tr>
+                <tr><td>Extras</td><td>Souvenirs, café, imprévus</td><td>150 €</td></tr>
+                <tr class="price-total"><td colspan="2"><strong>Total approximatif</strong></td><td><strong>2 605 €</strong></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <p class="footer-brand">Vacances de rêve — Paris</p>
+    <p>Brochure de voyage — Projet de français</p>
+    <p style="margin-top: .5rem;">« Où iriez-vous ? Que feriez-vous ? Où logeriez-vous ? Que mangeriez-vous ? »</p>
+</footer>
+
+</body>
+</html>
